@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日学习工作台 · 四年级</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#5b6df0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="学习台">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <noscript>
+    <div style="padding:14px 18px;background:#fff3cd;color:#856404;text-align:center;font-size:14px;border-bottom:2px solid #ffc107;">
+      当前环境未启用 JavaScript，无法显示学习内容。请用 Chrome、Edge 或 Safari 浏览器打开本文件。
+    </div>
+  </noscript>
+  <div class="page">
+    <!-- 顶部横幅 -->
+    <header class="hero">
+      <div class="hero-deco deco-1"></div>
+      <div class="hero-deco deco-2"></div>
+      <div class="hero-deco deco-3"></div>
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="hero-badge">四年级 · 每天进步一点点</div>
+          <h1>每日学习工作台</h1>
+          <p class="hero-sub" id="greeting">语文 · 数学 · 英语，每天都有新收获</p>
+          <div class="date-line">
+            <span id="today-date"></span>
+            <span class="date-dot">·</span>
+            <span id="today-weekday"></span>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="streak-card">
+            <div class="streak-icon">🔥</div>
+            <div class="streak-info">
+              <div class="streak-num" id="streak-num">0</div>
+              <div class="streak-label">连续学习天数</div>
+            </div>
+          </div>
+          <button class="checkin-btn" id="checkin-btn">今日打卡</button>
+          <div class="checkin-tip" id="checkin-tip">完成学习后记得打卡哦</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 今日进度 -->
+    <section class="progress-section">
+      <div class="progress-head">
+        <span class="progress-title">今日学习进度</span>
+        <span class="progress-count" id="progress-count">0 / 6 已学会</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-msg" id="progress-msg">新的一天开始了，快来开启今天的学习吧！</div>
+    </section>
+
+    <!-- 三大学科 -->
+    <main class="subjects">
+      <!-- 语文 -->
+      <section class="subject subject-chinese">
+        <div class="subject-head">
+          <div class="subject-title"><span class="subject-emoji">📖</span><span>语文</span></div>
+          <button class="shuffle-btn" data-shuffle="chinese" title="换一组内容">换一组 ↻</button>
+        </div>
+
+        <article class="block" id="block-quote">
+          <div class="block-label"><span class="label-dot"></span>每日一句</div>
+          <div class="quote-mark">“</div>
+          <div class="quote-text" id="quote-text"></div>
+          <div class="quote-from" id="quote-from"></div>
+          <div class="block-foot">
+            <span class="tip-text">读一读，想一想，试着用到作文里</span>
+            <button class="learn-btn" data-learn="quote">学会了</button>
+          </div>
+        </article>
+
+        <article class="block" id="block-story">
+          <div class="block-label"><span class="label-dot"></span>典故素材 · 写作文用得上</div>
+          <div class="story-title" id="story-title"></div>
+          <div class="story-summary" id="story-summary"></div>
+          <button class="expand-btn" id="story-expand">展开完整素材 ▾</button>
+          <div class="story-extra" id="story-extra">
+            <div class="story-moral" id="story-moral"></div>
+            <div class="story-tags" id="story-tags"></div>
+          </div>
+          <div class="block-foot">
+            <span class="tip-text">积累一个典故，作文更精彩</span>
+            <button class="learn-btn" data-learn="story">学会了</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 英语 -->
+      <section class="subject subject-english">
+        <div class="subject-head">
+          <div class="subject-title"><span class="subject-emoji">🔤</span><span>英语</span></div>
+          <button class="shuffle-btn" data-shuffle="english" title="换一组内容">换一组 ↻</button>
+        </div>
+
+        <article class="block" id="block-word">
+          <div class="block-label"><span class="label-dot"></span>每日新单词</div>
+          <div class="word-head">
+            <div class="word-main">
+              <span class="word-text" id="word-text"></span>
+              <button class="speak-btn" data-speak="word" title="朗读单词">🔊</button>
+            </div>
+            <div class="word-phonetic" id="word-phonetic"></div>
+          </div>
+          <div class="word-meaning"><span class="word-pos" id="word-pos"></span><span id="word-meaning"></span></div>
+          <div class="word-example">
+            <div class="example-en" id="word-sentence"></div>
+            <div class="example-zh" id="word-translation"></div>
+          </div>
+          <div class="block-foot">
+            <span class="tip-text">大声读三遍，记住它</span>
+            <button class="learn-btn" data-learn="word">学会了</button>
+          </div>
+        </article>
+
+        <article class="block" id="block-phrase">
+          <div class="block-label"><span class="label-dot"></span>日常交流句</div>
+          <div class="phrase-box">
+            <div class="phrase-en" id="phrase-en"></div>
+            <button class="speak-btn" data-speak="phrase" title="朗读句子">🔊</button>
+          </div>
+          <div class="phrase-zh" id="phrase-zh"></div>
+          <div class="block-foot">
+            <span class="tip-text">试着和家人说一说</span>
+            <button class="learn-btn" data-learn="phrase">学会了</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 数学 -->
+      <section class="subject subject-math">
+        <div class="subject-head">
+          <div class="subject-title"><span class="subject-emoji">🧮</span><span>数学</span></div>
+          <button class="shuffle-btn" data-shuffle="math" title="换一组内容">换一组 ↻</button>
+        </div>
+
+        <article class="block" id="block-formula">
+          <div class="block-label"><span class="label-dot"></span>每日公式</div>
+          <div class="formula-name" id="formula-name"></div>
+          <div class="formula-expr" id="formula-expr"></div>
+          <div class="formula-note" id="formula-note"></div>
+          <div class="formula-example"><span>举个例子：</span><span id="formula-example"></span></div>
+          <div class="block-foot">
+            <span class="tip-text">理解它，而不是死记硬背</span>
+            <button class="learn-btn" data-learn="formula">学会了</button>
+          </div>
+        </article>
+
+        <article class="block" id="block-puzzle">
+          <div class="block-label"><span class="label-dot"></span>每日思维题</div>
+          <div class="puzzle-question" id="puzzle-question"></div>
+          <button class="answer-btn" id="answer-btn">💡 先想一想，再看答案</button>
+          <div class="puzzle-answer" id="puzzle-answer">
+            <div class="answer-line"><span class="answer-tag">答案</span><span id="puzzle-answer-text"></span></div>
+            <div class="analysis-line" id="puzzle-analysis"></div>
+          </div>
+          <div class="block-foot">
+            <span class="tip-text">动动脑筋，你一定行</span>
+            <button class="learn-btn" data-learn="puzzle">学会了</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>每天一点点，坚持成大器 · 学习工作台为每个勤奋的你而做</p>
+      <p class="footer-small">内容按日期自动更新 · 学习记录保存在本机浏览器</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // 注册离线缓存，让工作台可以像 App 一样离线打开（file:// 下自动跳过）
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
