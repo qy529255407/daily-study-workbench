@@ -29,7 +29,7 @@
         <div class="hero-left">
           <div class="hero-badge">四年级 · 每天进步一点点</div>
           <h1>每日学习工作台</h1>
-          <p class="hero-sub" id="greeting">语文 · 数学 · 英语，每天都有新收获</p>
+          <p class="hero-sub" id="greeting">语文 · 数学 · 英语 · 地理 · 物理，每天都有新收获</p>
           <div class="date-line">
             <span id="today-date"></span>
             <span class="date-dot">·</span>
@@ -54,7 +54,7 @@
     <section class="progress-section">
       <div class="progress-head">
         <span class="progress-title">今日学习进度</span>
-        <span class="progress-count" id="progress-count">0 / 6 已学会</span>
+        <span class="progress-count" id="progress-count">0 / 9 已学会</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       <div class="progress-msg" id="progress-msg">新的一天开始了，快来开启今天的学习吧！</div>
@@ -167,6 +167,54 @@
           <div class="block-foot">
             <span class="tip-text">动动脑筋，你一定行</span>
             <button class="learn-btn" data-learn="puzzle">学会了</button>
+          </div>
+        </article>
+
+        <article class="block" id="block-olympiad">
+          <div class="block-label"><span class="label-dot"></span>每日奥数题 · 挑战自我</div>
+          <div class="puzzle-question" id="olympiad-question"></div>
+          <button class="answer-btn olympiad-btn" id="olympiad-btn">🏆 先挑战，再看讲解</button>
+          <div class="puzzle-answer" id="olympiad-answer">
+            <div class="answer-line"><span class="answer-tag">答案</span><span id="olympiad-answer-text"></span></div>
+            <div class="analysis-line" id="olympiad-analysis"></div>
+          </div>
+          <div class="block-foot">
+            <span class="tip-text">开动脑筋，你也能解出奥数题</span>
+            <button class="learn-btn" data-learn="olympiad">学会了</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 地理 -->
+      <section class="subject subject-geo">
+        <div class="subject-head">
+          <div class="subject-title"><span class="subject-emoji">🌍</span><span>地理</span></div>
+          <button class="shuffle-btn" data-shuffle="geo" title="换一组内容">换一组 ↻</button>
+        </div>
+        <article class="block" id="block-geo">
+          <div class="block-label"><span class="label-dot"></span>每日常识 · 地理</div>
+          <div class="fact-title" id="geo-title"></div>
+          <div class="fact-content" id="geo-content"></div>
+          <div class="block-foot">
+            <span class="tip-text">开阔眼界，认识我们的地球</span>
+            <button class="learn-btn" data-learn="geo">学会了</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 物理 -->
+      <section class="subject subject-physics">
+        <div class="subject-head">
+          <div class="subject-title"><span class="subject-emoji">⚡</span><span>物理</span></div>
+          <button class="shuffle-btn" data-shuffle="physics" title="换一组内容">换一组 ↻</button>
+        </div>
+        <article class="block" id="block-physics">
+          <div class="block-label"><span class="label-dot"></span>每日常识 · 物理</div>
+          <div class="fact-title" id="physics-title"></div>
+          <div class="fact-content" id="physics-content"></div>
+          <div class="block-foot">
+            <span class="tip-text">留心生活，处处都有物理</span>
+            <button class="learn-btn" data-learn="physics">学会了</button>
           </div>
         </article>
       </section>
