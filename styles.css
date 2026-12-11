@@ -10,6 +10,10 @@
   --english-soft: #e8f8f4;
   --math: #7566ee;
   --math-soft: #f0edff;
+  --geo: #e0942a;
+  --geo-soft: #fff5e6;
+  --physics: #3a8fd6;
+  --physics-soft: #e9f4fd;
 }
 
 body {
@@ -76,7 +80,9 @@ body {
 .progress-msg { font-size: 12px; color: var(--ink-soft); margin-top: 9px; }
 
 /* ---------- 学科卡片 ---------- */
-.subjects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 22px; align-items: start; }
+.subjects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 22px; align-items: start; }
+.subject-chinese, .subject-english, .subject-math { grid-column: span 2; }
+.subject-geo, .subject-physics { grid-column: span 3; }
 .subject { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 26px rgba(50, 70, 130, .07); }
 .subject-head {
   display: flex; justify-content: space-between; align-items: center;
@@ -85,6 +91,8 @@ body {
 .subject-chinese .subject-head { background: linear-gradient(100deg, #f7a05f, #ef7d47); }
 .subject-english .subject-head { background: linear-gradient(100deg, #37c4ae, #14a892); }
 .subject-math .subject-head { background: linear-gradient(100deg, #8b7df5, #6a5ae4); }
+.subject-geo .subject-head { background: linear-gradient(100deg, #f0b357, #d98b1f); }
+.subject-physics .subject-head { background: linear-gradient(100deg, #5aa9e8, #2f7fc4); }
 .subject-title { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; }
 .subject-emoji { font-size: 22px; }
 .shuffle-btn {
@@ -106,9 +114,13 @@ body {
 .subject-chinese .label-dot { background: var(--chinese); }
 .subject-english .label-dot { background: var(--english); }
 .subject-math .label-dot { background: var(--math); }
+.subject-geo .label-dot { background: var(--geo); }
+.subject-physics .label-dot { background: var(--physics); }
 .subject-chinese .block-label { color: var(--chinese); }
 .subject-english .block-label { color: var(--english); }
 .subject-math .block-label { color: var(--math); }
+.subject-geo .block-label { color: var(--geo); }
+.subject-physics .block-label { color: var(--physics); }
 .block-foot {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
   border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 12px;
@@ -121,6 +133,8 @@ body {
 .subject-chinese .learn-btn { background: var(--chinese-soft); color: var(--chinese); }
 .subject-english .learn-btn { background: var(--english-soft); color: var(--english); }
 .subject-math .learn-btn { background: var(--math-soft); color: var(--math); }
+.subject-geo .learn-btn { background: var(--geo-soft); color: var(--geo); }
+.subject-physics .learn-btn { background: var(--physics-soft); color: var(--physics); }
 .learn-btn:hover { transform: scale(1.05); }
 .learn-btn.done { background: #e7f6ee !important; color: #2aa36a !important; }
 
@@ -177,11 +191,21 @@ body {
   transition: background .15s;
 }
 .answer-btn:hover { background: #e5dfff; }
+.olympiad-btn { border-color: #f3c78a; background: #fff5e6; color: #c77a16; }
+.olympiad-btn:hover { background: #ffebcc; }
+#olympiad-answer .answer-tag { background: var(--geo); }
+#olympiad-answer .analysis-line { background: #fff8ec; }
 .puzzle-answer { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .35s ease, opacity .3s ease, margin .3s ease; }
 .puzzle-answer.open { max-height: 400px; opacity: 1; margin-top: 12px; }
 .answer-line { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: #4b3cc4; }
 .answer-tag { font-size: 11px; background: var(--math); color: #fff; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
 .analysis-line { font-size: 12px; line-height: 1.75; color: #6d7590; background: #f7f6ff; padding: 10px 12px; border-radius: 9px; margin-top: 8px; }
+
+/* 地理 / 物理常识 */
+.fact-title { font-size: 17px; font-weight: 800; color: #3f4761; margin-bottom: 10px; }
+.subject-geo .fact-title { color: #b87316; }
+.subject-physics .fact-title { color: #2069a8; }
+.fact-content { font-size: 14px; line-height: 1.9; color: #5d667d; }
 
 /* ---------- 页脚 ---------- */
 .footer { text-align: center; margin-top: 30px; color: #98a3ba; font-size: 13px; line-height: 1.8; }
@@ -190,6 +214,8 @@ body {
 /* ---------- 响应式 ---------- */
 @media (max-width: 1100px) {
   .subjects { grid-template-columns: repeat(2, 1fr); }
+  .subject-chinese, .subject-english, .subject-math { grid-column: span 1; }
+  .subject-geo, .subject-physics { grid-column: span 1; }
 }
 @media (max-width: 760px) {
   .page { padding: 14px 12px 30px; }
