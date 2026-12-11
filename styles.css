@@ -142,6 +142,7 @@ body {
 .quote-mark { font-family: Georgia, serif; font-size: 46px; line-height: .6; color: #ffd9be; height: 26px; }
 .quote-text { font-size: 19px; font-weight: 700; line-height: 1.65; color: #3a3348; }
 .quote-from { text-align: right; font-size: 12px; color: #a0a8ba; margin-top: 10px; }
+.quote-explain { font-size: 12px; line-height: 1.7; color: #7a5b47; background: var(--chinese-soft); border-radius: 8px; padding: 8px 10px; margin-top: 10px; }
 .story-title { font-size: 18px; font-weight: 800; color: #c9652f; margin-bottom: 8px; }
 .story-summary { font-size: 13px; line-height: 1.75; color: #5d667d; }
 .expand-btn {
@@ -151,6 +152,10 @@ body {
 .story-extra { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .3s ease, opacity .3s ease, margin .3s ease; }
 .story-extra.open { max-height: 300px; opacity: 1; margin-top: 12px; }
 .story-moral { font-size: 13px; line-height: 1.7; color: #7a5b47; background: var(--chinese-soft); border-left: 3px solid var(--chinese); padding: 9px 12px; border-radius: 0 8px 8px 0; }
+.story-usage { font-size: 12px; line-height: 1.7; color: #5d667d; margin-top: 9px; }
+.story-usage::before { content: '✍️ 作文用法：'; color: var(--chinese); font-weight: 700; }
+.story-example { font-size: 12px; line-height: 1.75; color: #7a5b47; background: #fff9f3; border: 1px dashed #f0c9a8; padding: 8px 10px; border-radius: 8px; margin-top: 7px; }
+.story-example::before { content: '📝 例文参考：'; color: var(--chinese); font-weight: 700; }
 .story-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .story-tags span { font-size: 11px; color: var(--chinese); background: var(--chinese-soft); padding: 4px 9px; border-radius: 999px; }
 
@@ -162,6 +167,10 @@ body {
 .word-meaning { font-size: 14px; margin-top: 8px; color: #44506b; }
 .word-pos { font-style: italic; color: var(--english); font-size: 12px; margin-right: 8px; }
 .word-example { background: var(--english-soft); border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+.word-root { background: #f3fbf6; border: 1px solid #d6f0e2; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+.root-title { font-size: 12px; font-weight: 800; color: var(--english); margin-bottom: 6px; }
+.root-rule { font-size: 12px; line-height: 1.6; color: #3f7a6c; }
+.root-derived { font-size: 12px; line-height: 1.7; color: #167e70; margin-top: 5px; word-break: break-all; }
 .example-en { font-size: 14px; font-weight: 600; color: #167e70; }
 .example-zh { font-size: 12px; color: #7c918d; margin-top: 4px; }
 .speak-btn {
@@ -206,6 +215,12 @@ body {
 .subject-geo .fact-title { color: #b87316; }
 .subject-physics .fact-title { color: #2069a8; }
 .fact-content { font-size: 14px; line-height: 1.9; color: #5d667d; }
+.fact-point { font-size: 12px; font-weight: 700; line-height: 1.6; color: #b87316; background: #fff5e6; border-left: 3px solid var(--geo); border-radius: 0 8px 8px 0; padding: 8px 10px; margin-top: 10px; }
+.subject-physics .fact-point { color: #2069a8; background: var(--physics-soft); border-left-color: var(--physics); }
+.fact-point::before { content: '📚 初中知识点：'; }
+.fact-explain { font-size: 12px; line-height: 1.75; color: #5d667d; margin-top: 7px; }
+.fact-explain::before { content: '💡 知识讲解：'; color: var(--geo); font-weight: 700; }
+.subject-physics .fact-explain::before { color: var(--physics); }
 
 /* ---------- 页脚 ---------- */
 .footer { text-align: center; margin-top: 30px; color: #98a3ba; font-size: 13px; line-height: 1.8; }
