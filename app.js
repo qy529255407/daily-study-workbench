@@ -85,9 +85,12 @@ function renderChinese() {
   const story = pick(STORIES, offset);
   $('quote-text').textContent = quote.text;
   $('quote-from').textContent = '—— ' + quote.from;
+  $('quote-explain').textContent = quote.explain || '';
   $('story-title').textContent = story.title;
   $('story-summary').textContent = story.summary;
   $('story-moral').textContent = '道理：' + story.moral;
+  $('story-usage').textContent = story.usage || '';
+  $('story-example').textContent = story.example || '';
   $('story-tags').innerHTML = story.tags.map(t => `<span>${t}</span>`).join('');
 }
 
@@ -102,6 +105,8 @@ function renderEnglish() {
   $('word-meaning').textContent = word.meaning;
   $('word-sentence').textContent = word.sentence;
   $('word-translation').textContent = word.translation;
+  $('root-rule').textContent = word.root || '';
+  $('root-derived').textContent = word.derived || '';
   $('phrase-en').textContent = phrase.en;
   $('phrase-zh').textContent = phrase.zh;
 }
@@ -132,12 +137,16 @@ function renderGeo() {
   const fact = pick(GEO_FACTS, state.offsets.geo || 0);
   $('geo-title').textContent = fact.title;
   $('geo-content').textContent = fact.content;
+  $('geo-point').textContent = fact.point || '';
+  $('geo-explain').textContent = fact.explain || '';
 }
 
 function renderPhysics() {
   const fact = pick(PHYSICS_FACTS, state.offsets.physics || 0);
   $('physics-title').textContent = fact.title;
   $('physics-content').textContent = fact.content;
+  $('physics-point').textContent = fact.point || '';
+  $('physics-explain').textContent = fact.explain || '';
 }
 
 // ---------- 学会状态 ----------
